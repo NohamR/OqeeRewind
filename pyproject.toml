@@ -3,7 +3,7 @@ name = "oqee-rewind"
 version = "1.0"
 description = "Oqee TV Live Downloader"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [
     { name = "NohamR" }

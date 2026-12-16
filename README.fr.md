@@ -23,7 +23,7 @@ Cette application n'est pas affiliée à Oqee. Cette application vous permet de 
 ## Installation
 
 ### Prérequis
-- Python 3.9+
+- Python 3.10+
 - [uv](https://docs.astral.sh/uv/)
 - Go ([Guide d'installation](https://go.dev/doc/install))
 - ffmpeg
