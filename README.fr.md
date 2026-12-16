@@ -137,6 +137,13 @@ uv run main.py --channel-id 536 --start-date "2025-01-01 12:00:00" --manifest --
 ### Instructions (Widevine)
 Afin de déchiffrer le contenu DRM, vous devrez disposer d'un CDM dumpé, après quoi vous devrez placer les fichiers CDM dans le répertoire `./widevine/`. Pour des raisons légales, nous n'incluons pas le CDM avec le logiciel, et vous devrez vous en procurer un vous-même.
 
+Le niveau de sécurité Widevine de votre CDM détermine la qualité maximale que vous pouvez enregistrer :
+
+| Niveau de sécurité du CDM | Qualité maximale |
+| ------------------------- | ---------------- |
+| L3                        | 720p             |
+| L1                        | 1080p/4k         |
+
 ## À faire
 
 ### Terminé
