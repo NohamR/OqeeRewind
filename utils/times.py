@@ -78,6 +78,9 @@ async def bruteforce(track_id, date, batch_size=20000, concurrency=100, session=
     if owns_session:
         session = aiohttp.ClientSession()
 
+    session = aiohttp.ClientSession() if session is None else session
+    tasks = []
+
     try:
         semaphore = asyncio.Semaphore(concurrency)
 
@@ -87,7 +90,10 @@ async def bruteforce(track_id, date, batch_size=20000, concurrency=100, session=
 
         for batch_start in range(0, total_requests, batch_size):
             batch_end = min(batch_start + batch_size, total_requests)
-            tasks = [probe(t) for t in range(batch_start, batch_end)]
+            tasks = [
+                asyncio.create_task(probe(t))
+                for t in range(batch_start, batch_end)
+            ]
 
             results = []
             for coro in tqdm(
@@ -108,11 +114,17 @@ async def bruteforce(track_id, date, batch_size=20000, concurrency=100, session=
                 logger.debug("Found valid ticks: %s, stopping bruteforce.", valid_ticks)
                 for task in tasks:
                     task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
                 break
 
     except KeyboardInterrupt:
         logger.error("Interrupted by user (Ctrl+C)")
     finally:
+        for task in tasks:
+            if not task.done():
+                task.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
         if owns_session:
             await session.close()
 
